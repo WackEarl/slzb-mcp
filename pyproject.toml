@@ -1,0 +1,38 @@
+[project]
+name = "slzb-mcp"
+version = "0.1.0"
+description = "stdio MCP server for SMLIGHT SLZB Zigbee devices, based on pysmlight"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+authors = [{ name = "WackEarl" }]
+dependencies = [
+    "aiohttp==3.14.5",
+    "mcp==2.4.1",
+    "pysmlight==0.6.3",
+]
+
+[project.urls]
+Homepage = "https://github.com/WackEarl/slzb-mcp"
+Repository = "https://github.com/WackEarl/slzb-mcp"
+Issues = "https://github.com/WackEarl/slzb-mcp/issues"
+
+[project.scripts]
+slzb-mcp = "slzb_mcp.server:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/slzb_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = ["--strict-markers", "--strict-config"]
