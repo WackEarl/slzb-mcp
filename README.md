@@ -4,7 +4,7 @@
 
 stdio MCP server for [SMLIGHT](https://smlight.tech/) SLZB Zigbee devices. It
 reads their state over the local HTTP API and can restart the Zigbee radio or
-the whole device. Based on [pysmlight](https://github.com/smlight-workspace/pysmlight).
+the whole device. Based on [pysmlight](https://github.com/smlight-tech/pysmlight).
 
 It does not update firmware, change settings, read logs or contact the SMLIGHT
 cloud. The model can only pick configured device names, never an address.
@@ -70,7 +70,7 @@ The tests use a fake HTTP server on 127.0.0.1 and never contact a real device.
 
 ## Credits
 
-- [pysmlight](https://github.com/smlight-workspace/pysmlight), Apache-2.0, talks to
+- [pysmlight](https://github.com/smlight-tech/pysmlight), Apache-2.0, talks to
   the devices.
 - [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk), MIT.
 
