@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- README: state that only devices running SLZB-OS are supported, and when the
+  Zigbee version is `null`.
+
+## [0.1.0] - 2026-12-28
+
 ### Added
 
 - Read tools `list_devices`, `device_info`, `device_status` and
