@@ -9,6 +9,11 @@ the whole device. Based on [pysmlight](https://github.com/smlight-tech/pysmlight
 It does not update firmware, change settings, read logs or contact the SMLIGHT
 cloud. The model can only pick configured device names, never an address.
 
+Only devices running SMLIGHT's own firmware, SLZB-OS, are supported. Devices
+flashed with other firmware, such as ESPHome, do not offer this HTTP API. Leave
+them out of `SLZB_DEVICES`, otherwise `health_summary` reports an error for them
+every time.
+
 ## Run
 
 ```bash
@@ -40,7 +45,7 @@ unencrypted.
 | Tool | Effect |
 |---|---|
 | `list_devices()` | Configured names and hosts, without network access. |
-| `device_info(device)` | Model, hostname, IP, hardware and core version, firmware channel, connection mode, and index, type and Zigbee version of each radio. |
+| `device_info(device)` | Model, hostname, IP, hardware and core version, firmware channel, connection mode, and index, type and Zigbee version of each radio. The Zigbee version is `null` when the device does not report one. |
 | `device_status(device)` | Temperatures, uptimes, memory, file system, Ethernet, Wi-Fi and VPN state. |
 | `health_summary()` | Info and status of all devices. A failing device gets an error entry, the others still report. |
 | `restart_zigbee(device, radio=0, dry_run=true)` | **Write.** Restarts one Zigbee radio. |
